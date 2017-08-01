@@ -71,6 +71,16 @@
         </ResourceDictionary>
     </Application.Resources>
 ```
+## Add Fody injections for PropertyChanged
+* Install PropertyChanged.Fody from nuget
+```xml
+<!-- FodyWeavers.xml -->
+<Weavers>
+  <PropertyChanged EventInvokerNames="NotifyOfPropertyChange" />
+</Weavers>
+```
+* Add "[AddINotifyPropertyChangedInterface]" attribute to VM classes
+
 ## Open new window
 ```cs
 container.GetInstance<IWindowManager>().ShowWindow(container.GetInstance<OtherViewModel>());
