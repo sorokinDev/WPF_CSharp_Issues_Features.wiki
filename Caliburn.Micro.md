@@ -1,4 +1,4 @@
-## 1. Setting UP
+## Setting UP
 * File > New Project > New WPF Application.
 * Add nuget package Caliburn.Micro.
 * Delete MainWindow.xaml.
@@ -20,10 +20,15 @@
         protected override void Configure()
         {
             container = new SimpleContainer();
+            container.Instance(container);
 
-            container.Singleton<IWindowManager, WindowManager>();
-
-            container.PerRequest<MainShellViewModel>();
+            container
+                .Singleton<IWindowManager, WindowManager>()
+                .Singleton<IEventAggregator, EventAggregator>();
+            
+            container
+                .PerRequest<MainShellViewModel>();
+                /*.PerRequest<OtherShellViewModel>(); //Other viewmodels*/
         }
 
         protected override void OnStartup(object sender, StartupEventArgs e)
@@ -65,4 +70,12 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
+```
+## Open new window
+```cs
+container.GetInstance<IWindowManager>().ShowWindow(container.GetInstance<OtherViewModel>());
+```
+## Binding events
+```xaml
+<Window cal:Message.Attach="[Event StateChanged] = [Action WindowStateChanged(WindowState)]" >
 ```
