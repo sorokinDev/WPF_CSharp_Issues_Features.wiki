@@ -7,7 +7,7 @@
 * Add new window MainShellView to the Views folder.
 * Add new class Bootstrapper to the root folder.
 ```cs
-    //Bootstrapper.cs code
+    //Bootstrapper.cs
     class Bootstrapper : BootstrapperBase
     {
         private SimpleContainer container;
@@ -59,8 +59,9 @@
     }
 ```
 * Remove StartupUri from the Application element in App.xaml.
-* Add Bootstrapper as a resource to App.xaml.
+* Add Bootstrapper as a resource
 ```xaml
+    <!-- App.xaml -->
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
