@@ -88,5 +88,46 @@ container.GetInstance<IWindowManager>().ShowWindow(container.GetInstance<OtherVi
 ```
 ## Binding events
 ```xaml
-<Window cal:Message.Attach="[Event StateChanged] = [Action WindowStateChanged(WindowState)]" >
+<TextBox Text="{Binding CodeSearchText, UpdateSourceTrigger=PropertyChanged }" 
+cal:Message.Attach="[Event GotFocus] = [Action CodeSearchTextBoxGotFocus($dataContext)]; [Event TextChanged] = [Action CodeSearchTextChangedAsync($eventArgs)]" />
+```
+## Tab control
+```xaml
+<TabControl x:Name="Items" TabStripPlacement="Left">
+            <TabControl.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <Button cal:Message.Attach="CloseTab($dataContext)" Content="X" Padding="5,0,5,0" Margin="5" />
+                        <TextBox Text="{Binding CodeSearchText, UpdateSourceTrigger=PropertyChanged }" Width="150" 
+cal:Message.Attach="[Event GotFocus] = [Action CodeSearchTextBoxGotFocus($dataContext)]; [Event TextChanged] = [Action CodeSearchTextChangedAsync($eventArgs)]" />
+                    </StackPanel>
+                </DataTemplate>
+            </TabControl.ItemTemplate>
+        </TabControl>
+```
+```cs
+    public class TabControlViewModel : Conductor<ItemViewModel>.Collection.OneActive
+    {
+        private SimpleContainer container;
+        
+        public CodeSearchTabsViewModel(SimpleContainer container)
+        {
+            this.container = container;
+            ActivateItem(container.GetInstance<CodeSearchTabContentViewModel>());
+        }
+
+        public void CodeSearchTextBoxGotFocus(CodeSearchTabContentViewModel dc)
+        {
+            ActivateItem(dc);
+            if(Items.IndexOf(dc) == (Items.Count - 1))
+            {
+                Items.Add(container.GetInstance<CodeSearchTabContentViewModel>());
+            }
+        }
+
+        public void CloseTab(CodeSearchTabContentViewModel dc)
+        {
+            DeactivateItem(dc, true);
+        }
+    }
 ```
