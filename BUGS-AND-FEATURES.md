@@ -17,3 +17,9 @@
         </client>
     </system.serviceModel>
 ```
+# Issue with untrusted ssl certificate
+## Solution
+```cs
+ServicePointManager.ServerCertificateValidationCallback +=
+                (sender, cert, chain, sslPolicyErrors) => true;
+```
